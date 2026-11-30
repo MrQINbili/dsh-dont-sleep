@@ -90,7 +90,7 @@ window.__ModuleLoader__.load({
       'settings.copyInstall': '复制安装指令',
       'settings.copied': '已复制',
       'settings.copyFailed': '复制失败：{error}',
-      'settings.installPrompt': '请用 DSH 的 plugin_manager 安装并启用免眠（dsh-dont-sleep）DSH 插件，仓库：https://github.com/MrQINbili/dsh-dont-sleep；安装后刷新会话页面。',
+      'settings.installPrompt': '帮我从这个 GitHub 仓库安装并启用最新稳定版的 DSH 插件：https://github.com/MrQINbili/dsh-dont-sleep',
     }
 
     const EN = {

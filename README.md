@@ -90,9 +90,9 @@ git clone git@github.com:MrQINbili/dsh-dont-sleep.git
 
 把下面这句话发给能操作 DSH 的 AI：
 
-> 请用 DSH 的 plugin_manager 安装并启用免眠（dsh-dont-sleep）DSH 插件，仓库：https://github.com/MrQINbili/dsh-dont-sleep；安装后刷新会话页面。
+> 帮我从这个 GitHub 仓库安装并启用最新稳定版的 DSH 插件：https://github.com/MrQINbili/dsh-dont-sleep
 
-插件装好后，设置面板底部也有「AI 快捷安装」区，可以直接复制这句话给另一个 AI 会话。
+插件装好后，设置面板底部也有「AI 快捷安装」区，可以直接复制这句话给另一个 AI 会话。AI 会自己判断安装方式，不需要你记命令。
 
 ### 命令行安装（开发者）
 
