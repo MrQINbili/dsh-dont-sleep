@@ -85,12 +85,6 @@ window.__ModuleLoader__.load({
       'settings.exported': '日志已导出',
       'settings.exportFailed': '导出失败：{error}',
       'settings.logHint': '只包含插件自己的电源和设置错误，不包含会话内容。',
-      'settings.aiInstall': 'AI 快捷安装',
-      'settings.aiInstallHint': '复制下面这句话，发给能操作 DSH 的 AI；面板里也可以直接复制。',
-      'settings.copyInstall': '复制安装指令',
-      'settings.copied': '已复制',
-      'settings.copyFailed': '复制失败：{error}',
-      'settings.installPrompt': '帮我把 https://github.com/MrQINbili/dsh-dont-sleep 的最新稳定版装到我正在用的 DSH。先读仓库 AGENTS.md 的安装章节，检查有没有旧版，有就保留设置原地迁移。装好告诉我实际版本和 profile，重启由我自己操作。',
     }
 
     const EN = {
@@ -160,12 +154,6 @@ window.__ModuleLoader__.load({
       'settings.exported': 'Log exported',
       'settings.exportFailed': 'Export failed: {error}',
       'settings.logHint': 'Contains plugin power/settings errors only, never session content.',
-      'settings.aiInstall': 'One-line AI install',
-      'settings.aiInstallHint': 'Copy this sentence and send it to an AI that can operate DSH; the panel has a copy button too.',
-      'settings.copyInstall': 'Copy install command',
-      'settings.copied': 'Copied',
-      'settings.copyFailed': 'Could not copy: {error}',
-      'settings.installPrompt': "Use DSH's plugin_manager to install and enable the Don't Sleep (dsh-dont-sleep) DSH plugin from https://github.com/MrQINbili/dsh-dont-sleep, then refresh the session page.",
     }
 
     const CSS = `
@@ -744,17 +732,6 @@ window.__ModuleLoader__.load({
   font-size: 11.5px;
   font-variant-numeric: tabular-nums;
 }
-.wpa-install-prompt {
-  margin: 7px 0 0;
-  padding: 7px 8px;
-  border: 1px solid var(--dsw-alias-border-l1, rgba(127, 127, 127, 0.2));
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--wpa-accent) 6%, transparent);
-  color: var(--dsw-alias-label-secondary, #5f6470);
-  font-size: 10.5px;
-  line-height: 1.55;
-  word-break: break-word;
-}
 .wpa-panel-meta {
   margin: 7px 0 0;
   color: var(--dsw-alias-label-secondary, #5f6470);
@@ -975,7 +952,6 @@ window.__ModuleLoader__.load({
       pulse: 'M2 8h3l1.5-4 3 8L11 8h3',
       download: 'M8 2.5v7M5 7l3 3 3-3M3 12.5h10',
       check: 'M3.5 8.5l3 3 6-7',
-      copy: 'M5.5 5.5h7v7h-7zM3.5 10.5v-7h7',
       bed: 'M2.5 11.5V5.5M2.5 9h11M13.5 11.5V9M4.5 9V7.5h3.2V9M8.2 9V7.5h3.3V9',
     }
 
@@ -1084,7 +1060,6 @@ window.__ModuleLoader__.load({
           const [clock, setClock] = React.useState(Date.now())
           const [modalClosing, setModalClosing] = React.useState(false)
           const [panelClosing, setPanelClosing] = React.useState(false)
-          const [installCopied, setInstallCopied] = React.useState(false)
           const [, setLocaleRevision] = React.useState(0)
           const labelRef = React.useRef(null)
           const panelRef = React.useRef(null)
@@ -1291,28 +1266,6 @@ window.__ModuleLoader__.load({
             } catch (error) {
               setLogState('error')
               setLogError(format(t('settings.exportFailed'), { error: messageOf(error) }))
-            }
-          }
-
-          const copyInstallPrompt = async () => {
-            const text = t('settings.installPrompt')
-            try {
-              if (navigator.clipboard?.writeText) {
-                await navigator.clipboard.writeText(text)
-              } else {
-                const area = document.createElement('textarea')
-                area.value = text
-                area.style.position = 'fixed'
-                area.style.opacity = '0'
-                document.body.appendChild(area)
-                area.select()
-                document.execCommand('copy')
-                area.remove()
-              }
-              setInstallCopied(true)
-              setTimeout(() => setInstallCopied(false), 2000)
-            } catch (error) {
-              setPanelError(format(t('settings.copyFailed'), { error: messageOf(error) }))
             }
           }
 
@@ -1852,29 +1805,6 @@ window.__ModuleLoader__.load({
                     logState === 'error' && logError
                       ? h('p', { className: 'wpa-panel-error' }, logError)
                       : null,
-                  ),
-                  h(
-                    'div',
-                    { className: 'wpa-panel-section' },
-                    h(
-                      'div',
-                      { className: 'wpa-panel-section-head' },
-                      h('span', { className: 'wpa-panel-section-title' }, t('settings.aiInstall')),
-                      h(
-                        'button',
-                        {
-                          type: 'button',
-                          className: 'wpa-mini-button',
-                          onClick: copyInstallPrompt,
-                        },
-                        iconLabel(
-                          installCopied ? 'check' : 'copy',
-                          installCopied ? t('settings.copied') : t('settings.copyInstall'),
-                        ),
-                      ),
-                    ),
-                    h('p', { className: 'wpa-panel-hint' }, t('settings.aiInstallHint')),
-                    h('p', { className: 'wpa-install-prompt' }, t('settings.installPrompt')),
                   ),
                   panelError ? h('p', { className: 'wpa-panel-error' }, panelError) : null,
                   h(

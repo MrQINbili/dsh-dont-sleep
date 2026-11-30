@@ -7,7 +7,7 @@
 - `conversation.composer.dock` control at the far right of the composer statistics bar: gray when off, blue when on and idle, green with a breathing indicator while a session runs.
 - Click the 防休眠 label to open settings and choose whether the display may sleep while the computer stays awake.
 - Settings panel includes a live diagnostics check (platform, backend, assertion, state file, route, client) and authenticated error-log export; results are collapsed by default behind a health dot and can be expanded by clicking the heading or description.
-- Settings panel includes a one-line AI install prompt with a copy button, and the README documents the same prompt.
+- The README documents a one-line AI install prompt; the in-app settings panel stays focused on runtime options.
 - A feature test holds the wake assertion without requiring a running session and only stops when the user stops it, with a 5-minute reminder, a 2-minute re-reminder after dismissal, and a 12-minute burn-in safety auto-stop with a final notice.
 - Green breathing state now adds a dot halo, track shimmer and knob glow; the toggle slide also carries a short glow sweep.
 - Settings panel follows the DSH raised surface token (`--dsw-alias-bg-layer-1`); test start/stop use blue/red buttons with hover/active feedback, the test clock updates every second, and reminder dialogs animate in and out.
