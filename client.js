@@ -1302,6 +1302,10 @@ window.__ModuleLoader__.load({
             setReminderOpen(false)
             setReminderStep(0)
             setAutoStoppedOpen(false)
+            if (closeTimerRef.current) {
+              clearTimeout(closeTimerRef.current)
+              closeTimerRef.current = null
+            }
             modalClosingRef.current = false
             setModalClosing(false)
             try {
@@ -1552,6 +1556,10 @@ window.__ModuleLoader__.load({
                   if (panelOpen) {
                     closePanel()
                     return
+                  }
+                  if (panelCloseTimerRef.current) {
+                    clearTimeout(panelCloseTimerRef.current)
+                    panelCloseTimerRef.current = null
                   }
                   panelClosingRef.current = false
                   setPanelClosing(false)
