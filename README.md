@@ -117,6 +117,7 @@ plugin_manager action: install_bundle target: /absolute/path/to/dsh-dont-sleep
 | 5 分钟 / 2 分钟提醒弹窗 | 逻辑和渲染冒烟测试通过；未真实等待 5 分钟观察弹窗 |
 | 会话触发 | 与当前 DSH 宿主联调通过；开关开启、会话运行时保持，会话结束/关闭开关时释放 |
 | Windows / Linux | 适配器和命令生成通过单元测试，CI 会在对应系统跑测试；**没有在真实 Windows / Linux 机器上验证电源效果** |
+| GitHub Actions | 通过：Ubuntu / macOS / Windows × Node 22/24，共 6 个 job（2026-11-30） |
 | 其他系统 | 不支持，界面会显示不可用 |
 
 > 不能承诺“任何平台、任何系统、任何 DSH 版本”都可用：当前真正实机验证的是 macOS；Windows/Linux 是适配器实现和测试覆盖；DSH 的插槽/服务是外部接口，未来版本变化仍需回归。

@@ -6,13 +6,13 @@
 cd "/Users/mrqin/kaifa/工作进行中自动不休眠开关"
 ```
 
-代码已经写好，`npm test` / `npm run check` 可以通过；你只需要完成 GitHub 仓库和目录 PR，不需要重新构建插件。
+当前状态：代码已推送到 GitHub 公开仓库 `main`；本地和 GitHub Actions 测试通过（Ubuntu/macOS/Windows × Node 22/24）。还差两步：给仓库加 `dsh-plugin` topic，以及仓库公开满 1 天后提交 awesome-dsh-plugin 目录 PR。
 
 ## 0. 先确认名字和地址
 
 - DSH 里显示的插件名：**免眠 / Don't Sleep**（`locale/zh.json` 的 `meta.title`）。
 - npm 包名 / GitHub 仓库名：`dsh-dont-sleep`（npm 和 GitHub 只接受 ASCII 名称）。
-- 计划使用的 GitHub 地址：`https://github.com/MrQINbili/dsh-dont-sleep`。
+- 已使用的 GitHub 地址：`https://github.com/MrQINbili/dsh-dont-sleep`。
 
 `package.json` 的 `repository` / `homepage` / `bugs`、README 的 clone 地址、`market/awesome-dsh-plugin.yml`
 都按这个地址填写。如果你要换 GitHub 用户名或仓库名，先统一改掉这几处：
@@ -87,7 +87,7 @@ git branch -M main
 git push -u origin main
 ```
 
-推送后确认仓库首页能看到 README、LICENSE、`docs/preview.svg`，以及 Actions 里的 `test` 工作流。
+推送后确认仓库首页能看到 README、LICENSE、`docs/preview.svg`，以及 Actions 里的 `test` 工作流（已推送，可跳过实际命令，仅做确认）。
 
 ## 5. 给仓库加 topic
 
@@ -100,8 +100,7 @@ git push -u origin main
 
 ## 6. 检查 Actions（可选，但建议）
 
-打开仓库的 **Actions** 页面，确认 `test` 在 Node 22 和 24 上都通过。工作流只跑语法检查、
-单元测试和 `npm pack --dry-run`，不需要任何 secret。
+打开仓库的 **Actions** 页面，确认 `test` 在 Ubuntu、macOS、Windows 三个系统上，Node 22 和 24 都通过。工作流只跑语法检查、单元测试和 `npm pack --dry-run`，不需要任何 secret。
 
 ## 7. 提交到 awesome-dsh-plugin 目录
 
