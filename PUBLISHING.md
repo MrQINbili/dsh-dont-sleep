@@ -120,6 +120,7 @@ git push -u origin main
    url: https://github.com/MrQINbili/dsh-dont-sleep
    name: MrQINbili/dsh-dont-sleep
    category: ui
+   icon: https://raw.githubusercontent.com/MrQINbili/dsh-dont-sleep/main/assets/icon-180.png
    description:
      en: 'When switched on, keeps the display and computer awake only while a DSH session is running, with a status-colored switch at the far right of the composer statistics bar; click 防休眠 for display-sleep settings, a temporary feature test, collapsible live diagnostics and error-log export, with best-effort macOS, Windows and Linux support.'
      zh: '开启后只在会话运行时保持显示器和电脑不休眠，开关位于输入框下方统计栏最右侧并用颜色显示状态；点击「防休眠」可设置屏幕是否休眠、运行临时功能测试、展开功能检测和导出错误日志，支持 macOS、Windows 和 Linux。'
