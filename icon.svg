@@ -1,13 +1,21 @@
-<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M8 14.5H23V20.7C23 24.8 19.7 28.1 15.6 28.1H15.4C11.3 28.1 8 24.8 8 20.7V14.5Z" fill="url(#wpa-cup)"/>
-  <path d="M23 16.2H25.1C27.3 16.2 29 17.9 29 20.1C29 22.3 27.3 24 25.1 24H23" stroke="url(#wpa-cup)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-  <path d="M7 29.2H24" stroke="#4D6BFE" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M12.4 8.2C11.2 9.4 11.2 10.9 12.4 12.1M17 6.8C15.8 8 15.8 9.5 17 10.7" stroke="#51CFDB" stroke-width="1.8" stroke-linecap="round"/>
-  <circle cx="27.6" cy="9.4" r="2.4" fill="#34C77B"/>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="wpa-cup" x1="8" y1="14.5" x2="27" y2="28" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#7CB7FF"/>
-      <stop offset="1" stop-color="#4D6BFE"/>
+    <linearGradient id="dont-sleep-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252A36"/>
+      <stop offset="1" stop-color="#161A22"/>
     </linearGradient>
+    <filter id="dont-sleep-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#dont-sleep-bg)"/>
+  <rect x="4.75" y="4.75" width="54.5" height="54.5" rx="15.25" stroke="#3A4354" stroke-width="1.5"/>
+  <g filter="url(#dont-sleep-glow)">
+    <path d="M16 43V25M16 36H48M48 43V36M22 36V29H31V36M33 36V29H42V36" stroke="#34C77B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M39.5 18L24.5 46" stroke="#D9F8E5" stroke-width="2.8" stroke-linecap="round"/>
+  </g>
 </svg>

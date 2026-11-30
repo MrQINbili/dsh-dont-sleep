@@ -1,47 +1,107 @@
-<svg width="640" height="300" viewBox="0 0 640 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="48" y="36" width="544" height="228" rx="20" fill="#0D1627" stroke="#263A5A" stroke-width="1.5"/>
-  <clipPath id="wpa-preview-window">
-    <rect x="48" y="36" width="544" height="228" rx="20"/>
-  </clipPath>
-  <g clip-path="url(#wpa-preview-window)">
-    <rect x="48" y="36" width="544" height="54" fill="#111E34"/>
-    <path d="M48 90H592" stroke="#223553" stroke-width="1"/>
-    <rect x="48" y="90" width="92" height="174" fill="#0F1B2F"/>
-    <path d="M139 90V264" stroke="#223553" stroke-width="1"/>
-    <rect x="66" y="108" width="56" height="7" rx="3.5" fill="#2A4160"/>
-    <rect x="66" y="128" width="44" height="6" rx="3" fill="#1D304B"/>
-    <rect x="66" y="146" width="50" height="6" rx="3" fill="#1D304B"/>
-    <rect x="66" y="164" width="38" height="6" rx="3" fill="#1D304B"/>
+<svg width="1000" height="640" viewBox="0 0 1000 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="preview-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="preview-panel-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#07080B" flood-opacity="0.55"/>
+    </filter>
+  </defs>
 
-    <circle cx="72" cy="56" r="4" fill="#33557F"/>
-    <circle cx="86" cy="56" r="4" fill="#284566"/>
-    <circle cx="100" cy="56" r="4" fill="#284566"/>
-    <rect x="522" y="47" width="40" height="18" rx="9" fill="#1A2C46" stroke="#2D486B"/>
+  <rect width="1000" height="640" fill="#121317"/>
+  <rect x="20" y="20" width="960" height="600" rx="20" fill="#191A1F" stroke="#30333B" stroke-width="1.5"/>
+  <path d="M20 68H980" stroke="#2D3037"/>
 
-    <path d="M512 129C532 129 548 145 548 165C548 185 532 201 512 201C497 201 484 193 477 181C487 184 499 181 508 172C517 163 520 147 516 133C514 131 513 130 512 129Z" stroke="#2E4D74" stroke-width="1.6"/>
-    <path d="M560 116V122M557 119H563M572 145V151M569 148H575" stroke="#2E4D74" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="44" cy="44" r="5" fill="#4A4D55"/>
+  <circle cx="62" cy="44" r="5" fill="#4A4D55"/>
+  <circle cx="80" cy="44" r="5" fill="#4A4D55"/>
+  <text x="108" y="49" fill="#C9CBD2" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="13" font-weight="500">免眠 · Don't Sleep</text>
+  <rect x="846" y="33" width="104" height="22" rx="11" fill="#20242B" stroke="#333842"/>
+  <text x="898" y="48" text-anchor="middle" fill="#9A9DA5" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">会话运行中</text>
 
-    <rect x="152" y="102" width="148" height="8" rx="4" fill="#2A4160"/>
-    <rect x="152" y="118" width="86" height="5" rx="2.5" fill="#1D304B"/>
+  <rect x="20" y="68" width="150" height="551" fill="#17191E"/>
+  <path d="M170 68V620" stroke="#2C3038"/>
+  <rect x="42" y="96" width="78" height="9" rx="4.5" fill="#30343C"/>
+  <rect x="42" y="122" width="62" height="7" rx="3.5" fill="#282C34"/>
+  <rect x="42" y="142" width="72" height="7" rx="3.5" fill="#282C34"/>
+  <rect x="42" y="162" width="54" height="7" rx="3.5" fill="#282C34"/>
+  <rect x="34" y="200" width="122" height="32" rx="9" fill="#22252B" stroke="#353942"/>
+  <circle cx="52" cy="216" r="4" fill="#34C77B"/>
+  <rect x="64" y="212" width="58" height="7" rx="3.5" fill="#A6A9B1"/>
 
-    <rect x="422" y="150" width="146" height="28" rx="14" fill="#2A4F86"/>
-    <rect x="152" y="150" width="196" height="28" rx="14" fill="#1A2B46"/>
-    <rect x="176" y="160" width="112" height="6" rx="3" fill="#2C4668"/>
-    <rect x="152" y="190" width="250" height="28" rx="14" fill="#1A2B46"/>
-    <rect x="176" y="200" width="164" height="6" rx="3" fill="#2C4668"/>
-    <rect x="152" y="228" width="286" height="26" rx="13" fill="#14243D" stroke="#294461"/>
-    <path d="M166 236L174 241L166 246V236Z" fill="#51CFDB"/>
-    <rect x="184" y="235" width="92" height="6" rx="3" fill="#2A4769"/>
-    <rect x="184" y="244" width="154" height="4" rx="2" fill="#203A58"/>
-    <rect x="346" y="237" width="78" height="4" rx="2" fill="#2A4769"/>
-    <rect x="346" y="245" width="54" height="4" rx="2" fill="#203A58"/>
+  <path d="M200 118C200 108.6 207.6 101 217 101H552C561.4 101 569 108.6 569 118V166C569 175.4 561.4 183 552 183H217C207.6 183 200 175.4 200 166V118Z" fill="#202228"/>
+  <text x="220" y="138" fill="#B9BBC3" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12">正在处理：整理插件发布说明</text>
+  <rect x="220" y="151" width="236" height="6" rx="3" fill="#30343D"/>
+  <rect x="220" y="163" width="164" height="6" rx="3" fill="#2A2E36"/>
 
-    <rect x="426" y="230" width="112" height="24" rx="12" fill="#1A2E4B" stroke="#3B5F8F" stroke-width="1.2"/>
-    <rect x="437" y="238" width="40" height="7" rx="3.5" fill="#8FB8E8"/>
-    <rect x="488" y="235" width="30" height="14" rx="7" fill="#34C77B"/>
-    <circle cx="511" cy="242" r="5" fill="#F4F8FF"/>
-    <rect x="152" y="266" width="180" height="3" rx="1.5" fill="#1D3452"/>
-    <rect x="152" y="266" width="112" height="3" rx="1.5" fill="#34C77B"/>
-    <circle cx="264" cy="267.5" r="3.5" fill="#34C77B"/>
+  <path d="M640 214C640 204.6 647.6 197 657 197H900C909.4 197 917 204.6 917 214V250C917 259.4 909.4 267 900 267H657C647.6 267 640 259.4 640 250V214Z" fill="#253E68"/>
+  <text x="660" y="233" fill="#DCEBFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12">已保持唤醒 · 参数与限制已整理</text>
+  <rect x="660" y="244" width="198" height="6" rx="3" fill="#355883"/>
+
+  <rect x="210" y="404" width="740" height="148" rx="22" fill="#24262C" stroke="#343840" stroke-width="1.2"/>
+  <text x="240" y="440" fill="#7F838D" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="15">发消息或创建任务，/ 调用指令，@ 文件或对话</text>
+  <circle cx="244" cy="510" r="20" fill="#2D3037"/>
+  <path d="M244 502V518M236 510H252" stroke="#A8ABB4" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="286" y="497" width="92" height="26" rx="13" fill="#2D3038" stroke="#3A3F49"/>
+  <circle cx="302" cy="510" r="6" fill="#1D2026" stroke="#9A9DA5" stroke-width="1.2"/>
+  <text x="316" y="514" fill="#C4C6CD" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">自动审查</text>
+  <rect x="656" y="496" width="196" height="30" rx="10" fill="#231C35" stroke="#6447A7" stroke-width="1.2"/>
+  <text x="674" y="515" fill="#D5C8F4" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="11">DeepSeek-V4.1-Flash Max</text>
+  <circle cx="892" cy="511" r="21" fill="#4D8DFF"/>
+  <path d="M892 502V520M885 512L892 505L899 512" stroke="#F5F8FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif">
+    <text x="240" y="589" fill="#858892" font-size="11">26 轮 534 步 · 182 tok/s</text>
+    <text x="430" y="589" fill="#858892" font-size="11">239M tok · 缓存命中 99%</text>
+    <text x="690" y="589" fill="#858892" font-size="11">用量分析</text>
+
+    <g filter="url(#preview-glow)">
+      <path d="M842 574V596M842 587H866M866 574V596M847 587V581H854V587M857 587V581H863V587" stroke="#34C77B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M861 571L849 599" stroke="#D9F8E5" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+    <text x="874" y="590" fill="#ECECF0" font-size="12" font-weight="500">防休眠</text>
+    <rect x="928" y="576" width="30" height="16" rx="8" fill="#34C77B"/>
+    <circle cx="950" cy="584" r="6" fill="#FFFFFF"/>
+  </g>
+
+  <g filter="url(#preview-panel-shadow)">
+    <rect x="585" y="94" width="355" height="386" rx="14" fill="#1F2127" stroke="#3A3D46" stroke-width="1.2"/>
+    <text x="605" y="122" fill="#ECECF0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="14" font-weight="600">免眠设置</text>
+    <path d="M912 111L920 119M920 111L912 119" stroke="#8F929B" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="605" y="143" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10.5">只在开关开启且至少一个会话正在运行时生效。</text>
+    <path d="M605 156H920" stroke="#32353D"/>
+
+    <text x="605" y="178" fill="#ECECF0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="500">屏幕可以休眠</text>
+    <text x="605" y="195" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">开启后只阻止电脑休眠，屏幕可以按系统设置关闭。</text>
+    <rect x="884" y="166" width="30" height="16" rx="8" fill="#3A3D45"/>
+    <circle cx="892" cy="174" r="6" fill="#E8E9EC"/>
+
+    <path d="M605 216H920" stroke="#32353D"/>
+    <text x="605" y="238" fill="#ECECF0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="500">功能测试</text>
+    <rect x="833" y="222" width="81" height="25" rx="7" fill="#4D8DFF"/>
+    <path d="M846 230L853 234.5L846 239V230Z" stroke="#FFFFFF" stroke-width="1.4" stroke-linejoin="round"/>
+    <text x="859" y="239" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">开始测试</text>
+    <text x="605" y="257" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">会一直保持到你点击停止；5 分钟后提醒，最长 12</text>
+    <text x="605" y="270" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">分钟后自动关闭。</text>
+
+    <path d="M605 286H920" stroke="#32353D"/>
+    <circle cx="611" cy="306" r="3.5" fill="#34C77B"/>
+    <text x="622" y="311" fill="#ECECF0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="500">功能检测</text>
+    <path d="M677 305L681 309L685 305" stroke="#8F929B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="834" y="295" width="80" height="24" rx="7" fill="#262A34" stroke="#3E63A6"/>
+    <text x="848" y="311" fill="#D9E4F8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">运行检测</text>
+    <text x="605" y="330" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">检查系统平台、电源接口、唤醒断言、状态文件和</text>
+    <text x="605" y="343" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">浏览器路由；点击展开。</text>
+
+    <path d="M605 360H920" stroke="#32353D"/>
+    <text x="605" y="382" fill="#ECECF0" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="12" font-weight="500">错误日志</text>
+    <rect x="850" y="368" width="64" height="24" rx="7" fill="#262A34" stroke="#3E63A6"/>
+    <text x="862" y="384" fill="#D9E4F8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">导出日志</text>
+    <text x="605" y="403" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">只包含插件自己的电源和设置错误，不包含会话内容。</text>
+    <text x="605" y="451" fill="#8F929B" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif" font-size="10">当前：已开启</text>
   </g>
 </svg>

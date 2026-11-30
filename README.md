@@ -2,7 +2,7 @@
 
 一个给 **DeepSeek Harness（DSH）** 用的防休眠小开关：会话运行时让显示器和电脑保持唤醒，没有会话时自动释放；需要的话，也可以只让电脑保持唤醒、允许屏幕休眠。
 
-![会话底部统计栏里的防休眠开关示意图](docs/preview.svg)
+![免眠：会话底部的防休眠开关与设置面板](docs/preview.svg)
 
 ## 功能
 
@@ -104,6 +104,23 @@ plugin_manager action: install_bundle target: /absolute/path/to/dsh-dont-sleep
 - macOS 用 `-d` 阻止显示器休眠；Windows 用 `ES_DISPLAY_REQUIRED`；Linux 用 `idle` 抑制。
 - 开启「屏幕可以休眠」时，只保留阻止系统空闲休眠的断言。
 
+## 验证情况
+
+最后一次实测：**2026-11-30，macOS arm64，DSH `0.2.3-alpha.2`**。
+
+| 项目 | 结果 |
+| --- | --- |
+| 功能测试（没有会话运行） | 通过：`testing=true`、`keepingAwake=true`，实际启动 `caffeinate -d -i -s -u -w <pid>`，`pmset` 同时出现 `PreventUserIdleDisplaySleep` 和 `PreventUserIdleSystemSleep` |
+| 功能测试停止 | 通过：子进程结束，系统断言释放 |
+| 开启「屏幕可以休眠」 | 通过：实际命令变为 `caffeinate -i -s -u -w <pid>`，不再阻止显示器休眠 |
+| 12 分钟保护上限 | 通过单元测试（用缩短的测试上限）；未真实等待 12 分钟 |
+| 5 分钟 / 2 分钟提醒弹窗 | 逻辑和渲染冒烟测试通过；未真实等待 5 分钟观察弹窗 |
+| 会话触发 | 与当前 DSH 宿主联调通过；开关开启、会话运行时保持，会话结束/关闭开关时释放 |
+| Windows / Linux | 适配器和命令生成通过单元测试，CI 会在对应系统跑测试；**没有在真实 Windows / Linux 机器上验证电源效果** |
+| 其他系统 | 不支持，界面会显示不可用 |
+
+> 不能承诺“任何平台、任何系统、任何 DSH 版本”都可用：当前真正实机验证的是 macOS；Windows/Linux 是适配器实现和测试覆盖；DSH 的插槽/服务是外部接口，未来版本变化仍需回归。
+
 ## DSH 版本兼容
 
 - 插件**不声明 `engines.dsh`**，不会因为 DSH 版本号被拒绝加载。
@@ -140,14 +157,45 @@ npm pack --dry-run
 
 测试覆盖：macOS/Windows/Linux 电源断言参数、开关与「屏幕可以休眠」状态、状态文件回退、日志缓冲区、诊断检查、功能测试及 12 分钟保护上限、Client 插槽、字典注册和渲染冒烟测试。
 
-GitHub Actions 在 Node 22/24 上跑同一套检查。
+GitHub Actions 在 Ubuntu、macOS、Windows 三个系统上，用 Node 22/24 跑同一套检查和打包检查。
 
-## 发布与收录
+## 发布到 GitHub 之后
 
-- 仓库：[MrQINbili/dsh-dont-sleep](https://github.com/MrQINbili/dsh-dont-sleep)
-- 目录收录：[awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
-- 收录要求：仓库公开、有 `dsh-plugin` topic、包含 `dsh.bundle`，且公开满 1 天。
-- 维护者步骤见 [PUBLISHING.md](PUBLISHING.md)；变更记录见 [CHANGELOG.md](CHANGELOG.md)。
+**只把代码放到 GitHub，不会自动出现在 DSH 的插件市场。** 现在的情况是：
+
+- 代码已经推送到 [MrQINbili/dsh-dont-sleep](https://github.com/MrQINbili/dsh-dont-sleep)。
+- 熟悉命令的人已经可以从 GitHub 克隆后本地安装，或者按插件管理器的源码方式安装。
+- 插件市场（dshmarket）读取的是 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录，需要单独提交条目。
+
+### 进入 dshmarket 的完整步骤
+
+1. 仓库保持 **Public**。
+2. 在 About 的 Topics 里加上 `dsh-plugin`（必须）。
+3. 保持 `dsh.bundle` 和 `conversation.composer.dock` 这些清单存在（本仓库已有）。
+4. 等仓库公开满 **1 天**。本仓库创建于北京时间 2026-11-30 15:55，满足时间是 **2026-12-01 15:55 之后**。
+5. 在 `awesome-dsh-plugin/awesome-dsh-plugin` 新建文件：
+   `data/plugins/MrQINbili__dsh-dont-sleep.yml`
+6. 文件内容：
+
+```yaml
+url: https://github.com/MrQINbili/dsh-dont-sleep
+name: MrQINbili/dsh-dont-sleep
+category: ui
+description:
+  en: 'When switched on, keeps the display and computer awake only while a DSH session is running, with a status-colored switch at the far right of the composer statistics bar; click 防休眠 for display-sleep settings, a temporary feature test, collapsible live diagnostics and error-log export, with best-effort macOS, Windows and Linux support.'
+  zh: '开启后只在会话运行时保持显示器和电脑不休眠，开关位于输入框下方统计栏最右侧并用颜色显示状态；点击「防休眠」可设置屏幕是否休眠、运行临时功能测试、展开功能检测和导出错误日志，支持 macOS、Windows 和 Linux。'
+```
+
+7. 提交 PR，例如标题 `Add MrQINbili/dsh-dont-sleep`。
+8. 合并后 dshmarket 才会显示；dshmarket 有缓存时可能需要等下一次刷新。
+9. 不需要 `npm publish`，也不需要额外构建。官方 Discover 是另一套 catalog（`dsh-plugin-catalog`），不在这个 PR 的自动范围内；如果要上官方 Discover，需要再按那套目录提交。
+
+### 之后如何维护
+
+- 修改代码后直接 push 到 `main` 即可；市场条目指向 GitHub 仓库，用户安装的是最新源码。
+- 目录条目一般不需要因为普通代码更新重复提交；只有仓库地址、名字、分类或描述变化时才改 YAML。
+- 建议打一个 `v1.0.0` tag/release，方便用户固定版本；这不是收录的硬性要求。
+- 维护者细节见 [PUBLISHING.md](PUBLISHING.md)；变更记录见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 名字说明
 
