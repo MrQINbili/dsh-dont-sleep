@@ -1002,7 +1002,7 @@ window.__ModuleLoader__.load({
           h('path', { d: ICON_PATHS.bed }),
           h('path', {
             className: 'wpa-bed-slash',
-            d: 'M14 6.2L2 9.8',
+            d: 'M13.5 2.6L8.5 13.32',
             pathLength: 1,
           }),
         )
