@@ -90,7 +90,7 @@ window.__ModuleLoader__.load({
       'settings.copyInstall': '复制安装指令',
       'settings.copied': '已复制',
       'settings.copyFailed': '复制失败：{error}',
-      'settings.installPrompt': '帮我从这个 GitHub 仓库安装并启用最新稳定版的 DSH 插件：https://github.com/MrQINbili/dsh-dont-sleep',
+      'settings.installPrompt': '帮我把 https://github.com/MrQINbili/dsh-dont-sleep 的最新稳定版装到我正在用的 DSH。先读仓库 AGENTS.md 的安装章节，检查有没有旧版，有就保留设置原地迁移。装好告诉我实际版本和 profile，重启由我自己操作。',
     }
 
     const EN = {

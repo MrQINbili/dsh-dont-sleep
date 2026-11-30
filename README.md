@@ -90,9 +90,9 @@ git clone git@github.com:MrQINbili/dsh-dont-sleep.git
 
 把下面这句话发给能操作 DSH 的 AI：
 
-> 帮我从这个 GitHub 仓库安装并启用最新稳定版的 DSH 插件：https://github.com/MrQINbili/dsh-dont-sleep
+> 帮我把 https://github.com/MrQINbili/dsh-dont-sleep 的最新稳定版装到我正在用的 DSH。先读仓库 AGENTS.md 的安装章节，检查有没有旧版，有就保留设置原地迁移。装好告诉我实际版本和 profile，重启由我自己操作。
 
-插件装好后，设置面板底部也有「AI 快捷安装」区，可以直接复制这句话给另一个 AI 会话。AI 会自己判断安装方式，不需要你记命令。
+插件装好后，设置面板底部也有「AI 快捷安装」区，可以直接复制这句话给另一个 AI 会话。AI 会自己读 `AGENTS.md`、检查旧版和处理设置迁移，不需要你记命令。
 
 ### 命令行安装（开发者）
 
