@@ -203,6 +203,9 @@ window.__ModuleLoader__.load({
 }
 .wpa-label {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   border: 0;
   border-radius: 4px;
   background: transparent;
@@ -224,6 +227,32 @@ window.__ModuleLoader__.load({
 .wpa-label:focus-visible {
   outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--wpa-accent));
   outline-offset: 2px;
+}
+.wpa-bed-icon {
+  flex: none;
+  color: var(--wpa-gray);
+  transition: color 0.28s ease;
+}
+.wpa-bed-slash {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+.wpa-control[data-enabled='1'] .wpa-bed-icon {
+  color: var(--wpa-accent);
+}
+.wpa-control[data-keeping='1'] .wpa-bed-icon,
+.wpa-control[data-testing='1'] .wpa-bed-icon {
+  color: var(--wpa-green);
+}
+.wpa-control[data-visual='error'] .wpa-bed-icon {
+  color: var(--dsw-alias-state-error-primary, #d64545);
+}
+.wpa-control[data-enabled='1'] .wpa-bed-slash,
+.wpa-control[data-testing='1'] .wpa-bed-slash {
+  stroke-dashoffset: 0;
+  opacity: 1;
 }
 .wpa-toggle {
   appearance: none;
@@ -369,6 +398,7 @@ window.__ModuleLoader__.load({
 }
 .wpa-panel {
   animation: wpa-panel-in 0.15s ease-out;
+  transition: opacity 0.15s ease, transform 0.15s ease;
   --wpa-accent: #4d8dff;
   --wpa-gray: #8a9099;
   --wpa-green: #34c77b;
@@ -388,6 +418,10 @@ window.__ModuleLoader__.load({
   font-size: 12px;
   font-weight: 400;
   line-height: 1.5;
+}
+.wpa-panel--closing {
+  opacity: 0;
+  transform: translateY(4px);
 }
 .wpa-panel-head {
   display: flex;
@@ -525,6 +559,9 @@ window.__ModuleLoader__.load({
 }
 .wpa-mini-button {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   flex: none;
   border: 1px solid color-mix(in srgb, var(--wpa-accent) 28%, transparent);
   border-radius: 6px;
@@ -617,6 +654,7 @@ window.__ModuleLoader__.load({
   margin-top: 5px;
   border-radius: 50%;
   background: var(--wpa-gray);
+  transition: background-color 0.22s ease;
 }
 .wpa-check-row[data-status='ok'] .wpa-check-dot {
   background: var(--wpa-green);
@@ -667,6 +705,7 @@ window.__ModuleLoader__.load({
   height: 6px;
   border-radius: 50%;
   background: var(--wpa-gray);
+  transition: background-color 0.22s ease;
 }
 .wpa-status-dot[data-status='ok'] {
   background: var(--wpa-green);
@@ -677,15 +716,13 @@ window.__ModuleLoader__.load({
 .wpa-status-dot[data-status='fail'] {
   background: var(--dsw-alias-state-error-primary, #d64545);
 }
-.wpa-chevron {
-  display: inline-block;
+.wpa-chevron-icon {
+  flex: none;
   color: var(--dsw-alias-label-secondary, #5f6470);
-  font-size: 10px;
-  line-height: 1;
-  transition: transform 0.18s ease;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.wpa-chevron[data-open='true'] {
-  transform: rotate(90deg);
+.wpa-section-toggle[aria-expanded='true'] .wpa-chevron-icon {
+  transform: rotate(180deg);
 }
 .wpa-hint-toggle {
   appearance: none;
@@ -789,6 +826,9 @@ window.__ModuleLoader__.load({
 .wpa-modal-primary,
 .wpa-modal-secondary {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border-radius: 7px;
   font: inherit;
   font-size: 12px;
@@ -827,6 +867,30 @@ window.__ModuleLoader__.load({
 .wpa-modal-secondary:focus-visible {
   outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--wpa-accent));
   outline-offset: 2px;
+}
+.wpa-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+}
+.wpa-collapse[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.wpa-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.wpa-check-row {
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 28ms);
+}
+.wpa-collapse[data-open='true'] .wpa-check-row {
+  opacity: 1;
+  transform: translateY(0);
 }
 .wpa-panel-error {
   margin: 8px 0 0;
@@ -881,6 +945,13 @@ window.__ModuleLoader__.load({
   .wpa-modal-primary:active:not(:disabled) {
     transform: none;
   }
+  .wpa-collapse,
+  .wpa-check-row,
+  .wpa-chevron-icon,
+  .wpa-bed-icon,
+  .wpa-bed-slash {
+    transition: none;
+  }
   .wpa-control[data-keeping='1'] .wpa-dot,
   .wpa-control[data-keeping='1'] .wpa-track::before,
   .wpa-control[data-keeping='1'] .wpa-track::after,
@@ -897,6 +968,50 @@ window.__ModuleLoader__.load({
       return String(template).replace(/\{(\w+)\}/g, (match, key) =>
         Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match,
       )
+    }
+
+    const ICON_PATHS = {
+      close: 'M4 4l8 8M12 4l-8 8',
+      chevron: 'M4 6l4 4 4-4',
+      play: 'M6 4.5l6 3.5-6 3.5z',
+      stop: 'M5.5 5.5h5v5h-5z',
+      pulse: 'M2 8h3l1.5-4 3 8L11 8h3',
+      download: 'M8 2.5v7M5 7l3 3 3-3M3 12.5h10',
+      check: 'M3.5 8.5l3 3 6-7',
+      bed: 'M2.5 11.5V5.5M2.5 9h11M13.5 11.5V9M4.5 9V7.5h3.2V9M8.2 9V7.5h3.3V9',
+    }
+
+    function icon(name, props = {}) {
+      const attributes = {
+        viewBox: '0 0 16 16',
+        width: props.size ?? 14,
+        height: props.size ?? 14,
+        fill: 'none',
+        stroke: 'currentColor',
+        'stroke-width': props.strokeWidth ?? 1.5,
+        'stroke-linecap': 'round',
+        'stroke-linejoin': 'round',
+        'aria-hidden': 'true',
+        focusable: 'false',
+        className: props.className,
+      }
+      if (name === 'bed') {
+        return h(
+          'svg',
+          attributes,
+          h('path', { d: ICON_PATHS.bed }),
+          h('path', {
+            className: 'wpa-bed-slash',
+            d: 'M4 4l8 8',
+            pathLength: 1,
+          }),
+        )
+      }
+      return h('svg', attributes, h('path', { d: ICON_PATHS[name] }))
+    }
+
+    function iconLabel(name, label, size = 12) {
+      return h(React.Fragment, null, icon(name, { size }), h('span', null, label))
     }
 
     function formatElapsed(ms) {
@@ -970,6 +1085,7 @@ window.__ModuleLoader__.load({
           const [autoStoppedOpen, setAutoStoppedOpen] = React.useState(false)
           const [clock, setClock] = React.useState(Date.now())
           const [modalClosing, setModalClosing] = React.useState(false)
+          const [panelClosing, setPanelClosing] = React.useState(false)
           const [, setLocaleRevision] = React.useState(0)
           const labelRef = React.useRef(null)
           const panelRef = React.useRef(null)
@@ -977,12 +1093,15 @@ window.__ModuleLoader__.load({
           const wasTestingRef = React.useRef(false)
           const modalClosingRef = React.useRef(false)
           const closeTimerRef = React.useRef(null)
+          const panelClosingRef = React.useRef(false)
+          const panelCloseTimerRef = React.useRef(null)
 
           React.useEffect(() => ctx.locale.subscribe(() => setLocaleRevision((value) => value + 1)), [])
 
           React.useEffect(
             () => () => {
               if (closeTimerRef.current) clearTimeout(closeTimerRef.current)
+              if (panelCloseTimerRef.current) clearTimeout(panelCloseTimerRef.current)
             },
             [],
           )
@@ -1049,14 +1168,11 @@ window.__ModuleLoader__.load({
               const panel = panelRef.current
               const label = labelRef.current
               if (panel?.contains(event.target) || label?.contains(event.target)) return
-              setPanelOpen(false)
-              setPanelPos(null)
+              closePanel()
             }
             const onKey = (event) => {
               if (event.key !== 'Escape') return
-              setPanelOpen(false)
-              setPanelPos(null)
-              labelRef.current?.focus()
+              closePanel()
             }
 
             place()
@@ -1075,9 +1191,18 @@ window.__ModuleLoader__.load({
           }, [panelOpen])
 
           const closePanel = () => {
-            setPanelOpen(false)
-            setPanelPos(null)
-            labelRef.current?.focus()
+            if (panelClosingRef.current) return
+            panelClosingRef.current = true
+            setPanelClosing(true)
+            if (panelCloseTimerRef.current) clearTimeout(panelCloseTimerRef.current)
+            panelCloseTimerRef.current = setTimeout(() => {
+              panelCloseTimerRef.current = null
+              panelClosingRef.current = false
+              setPanelClosing(false)
+              setPanelOpen(false)
+              setPanelPos(null)
+              labelRef.current?.focus()
+            }, 150)
           }
 
           const post = async (body) => {
@@ -1424,18 +1549,21 @@ window.__ModuleLoader__.load({
                 'aria-label': t('settings.openLabel'),
                 title: t('settings.openLabel'),
                 onClick: () => {
-                  setPanelOpen((open) => {
-                    if (!open) {
-                      setPanelPos(null)
-                      setPanelError(null)
-                      setLogState('idle')
-                      setLogError(null)
-                    }
-                    return !open
-                  })
+                  if (panelOpen) {
+                    closePanel()
+                    return
+                  }
+                  panelClosingRef.current = false
+                  setPanelClosing(false)
+                  setPanelPos(null)
+                  setPanelError(null)
+                  setLogState('idle')
+                  setLogError(null)
+                  setPanelOpen(true)
                 },
               },
-              t('button'),
+              icon('bed', { className: 'wpa-bed-icon', size: 14 }),
+              h('span', { className: 'wpa-label-text' }, t('button')),
             ),
             h(
               'button',
@@ -1464,7 +1592,7 @@ window.__ModuleLoader__.load({
                   'div',
                   {
                     ref: panelRef,
-                    className: 'wpa-panel',
+                    className: `wpa-panel${panelClosing ? ' wpa-panel--closing' : ''}`,
                     role: 'dialog',
                     'aria-modal': 'false',
                     'aria-label': t('settings.title'),
@@ -1484,7 +1612,7 @@ window.__ModuleLoader__.load({
                         title: t('settings.close'),
                         onClick: closePanel,
                       },
-                      '×',
+                      icon('close', { size: 14 }),
                     ),
                   ),
                   h('p', { className: 'wpa-panel-scope' }, t('settings.scope')),
@@ -1536,7 +1664,10 @@ window.__ModuleLoader__.load({
                             testBusy || (!testing && (!status || !status.supported)),
                           onClick: testing ? stopTest : startTest,
                         },
-                        testing ? t('settings.stopTest') : t('settings.startTest'),
+                        iconLabel(
+                          testing ? 'stop' : 'play',
+                          testing ? t('settings.stopTest') : t('settings.startTest'),
+                        ),
                       ),
                     ),
                     h('p', { className: 'wpa-panel-hint' }, t('settings.testHint')),
@@ -1578,15 +1709,7 @@ window.__ModuleLoader__.load({
                           { className: 'wpa-panel-section-title' },
                           t('settings.diagnostics'),
                         ),
-                        h(
-                          'span',
-                          {
-                            className: 'wpa-chevron',
-                            'data-open': diagOpen,
-                            'aria-hidden': 'true',
-                          },
-                          '▸',
-                        ),
+                        icon('chevron', { className: 'wpa-chevron-icon' }),
                       ),
                       h(
                         'button',
@@ -1599,7 +1722,10 @@ window.__ModuleLoader__.load({
                             runDiagnostics()
                           },
                         },
-                        checking ? t('settings.checking') : t('settings.runCheck'),
+                        iconLabel(
+                          'pulse',
+                          checking ? t('settings.checking') : t('settings.runCheck'),
+                        ),
                       ),
                     ),
                     h(
@@ -1613,61 +1739,64 @@ window.__ModuleLoader__.load({
                       t('settings.diagHint'),
                     ),
                     diagError ? h('p', { className: 'wpa-panel-error' }, diagError) : null,
-                    diagOpen
-                      ? h(
-                          React.Fragment,
-                          null,
-                          checks.length > 0
-                            ? h(
-                                'div',
-                                { className: 'wpa-checks' },
-                                checks.map((check) =>
+                    h(
+                      'div',
+                      { className: 'wpa-collapse', 'data-open': diagOpen },
+                      h(
+                        'div',
+                        { className: 'wpa-collapse-inner' },
+                        checks.length > 0
+                          ? h(
+                              'div',
+                              { className: 'wpa-checks' },
+                              checks.map((check, index) =>
+                                h(
+                                  'div',
+                                  {
+                                    key: check.id,
+                                    className: 'wpa-check-row',
+                                    'data-status': check.status || 'idle',
+                                    style: { '--i': index },
+                                  },
+                                  h('span', {
+                                    className: 'wpa-check-dot',
+                                    'aria-hidden': 'true',
+                                  }),
                                   h(
                                     'div',
-                                    {
-                                      key: check.id,
-                                      className: 'wpa-check-row',
-                                      'data-status': check.status || 'idle',
-                                    },
-                                    h('span', {
-                                      className: 'wpa-check-dot',
-                                      'aria-hidden': 'true',
-                                    }),
+                                    { className: 'wpa-check-copy' },
                                     h(
-                                      'div',
-                                      { className: 'wpa-check-copy' },
-                                      h(
-                                        'span',
-                                        { className: 'wpa-check-label' },
-                                        t(`settings.check.${check.id}`),
-                                      ),
-                                      check.detail
-                                        ? h(
-                                            'span',
-                                            { className: 'wpa-check-detail' },
-                                            String(check.detail),
-                                          )
-                                        : null,
+                                      'span',
+                                      { className: 'wpa-check-label' },
+                                      t(`settings.check.${check.id}`),
                                     ),
+                                    check.detail
+                                      ? h(
+                                          'span',
+                                          { className: 'wpa-check-detail' },
+                                          String(check.detail),
+                                        )
+                                      : null,
                                   ),
                                 ),
-                              )
-                            : !checking
-                              ? h(
-                                  'p',
-                                  { className: 'wpa-panel-hint' },
-                                  t('settings.noChecks'),
-                                )
-                              : null,
-                          diagnostics
+                              ),
+                            )
+                          : !checking
                             ? h(
                                 'p',
-                                { className: 'wpa-panel-meta' },
-                                `v${diagnostics.version} · ${diagnostics.platform} · ${diagnostics.backend}`,
+                                { className: 'wpa-panel-hint' },
+                                t('settings.noChecks'),
                               )
                             : null,
-                        )
-                      : null,
+                        diagnostics
+                          ? h(
+                              'p',
+                              { className: 'wpa-panel-meta' },
+                              `v${diagnostics.version} · ${diagnostics.platform} · ${diagnostics.backend}`,
+                            )
+                          : null,
+                      ),
+                    ),
                   ),
                   h(
                     'div',
@@ -1684,9 +1813,12 @@ window.__ModuleLoader__.load({
                           disabled: logState === 'exporting',
                           onClick: exportLogs,
                         },
-                        logState === 'exporting'
-                          ? t('settings.exporting')
-                          : t('settings.exportLogs'),
+                        iconLabel(
+                          'download',
+                          logState === 'exporting'
+                            ? t('settings.exporting')
+                            : t('settings.exportLogs'),
+                        ),
                       ),
                     ),
                     h('p', { className: 'wpa-panel-hint' }, t('settings.logHint')),
@@ -1759,7 +1891,7 @@ window.__ModuleLoader__.load({
                           title: t('reminder.close'),
                           onClick: dismissReminder,
                         },
-                        '×',
+                        icon('close', { size: 14 }),
                       ),
                     ),
                     h(
@@ -1788,7 +1920,7 @@ window.__ModuleLoader__.load({
                           disabled: testBusy || modalClosing,
                           onClick: stopTestAndClose,
                         },
-                        t('reminder.stop'),
+                        iconLabel('stop', t('reminder.stop'), 13),
                       ),
                     ),
                   ),
@@ -1834,7 +1966,7 @@ window.__ModuleLoader__.load({
                             title: t('settings.close'),
                             onClick: closeAutoStopped,
                           },
-                          '×',
+                          icon('close', { size: 14 }),
                         ),
                       ),
                       h('p', { className: 'wpa-modal-body' }, t('auto.body')),
@@ -1848,7 +1980,7 @@ window.__ModuleLoader__.load({
                             className: 'wpa-modal-primary',
                             onClick: closeAutoStopped,
                           },
-                          t('auto.ok'),
+                          iconLabel('check', t('auto.ok'), 13),
                         ),
                       ),
                     ),
