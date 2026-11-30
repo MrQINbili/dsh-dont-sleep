@@ -1,1 +1,1 @@
-![A floating Auto-awake switch at the top-left of the conversation header, showing a green status dot while a session is running.](preview.svg)
+![免眠设置面板：屏幕可以休眠、功能测试、功能检测和错误日志](preview.webp)

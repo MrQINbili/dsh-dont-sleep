@@ -87,7 +87,7 @@ git branch -M main
 git push -u origin main
 ```
 
-推送后确认仓库首页能看到 README、LICENSE、`docs/preview.svg`，以及 Actions 里的 `test` 工作流（已推送，可跳过实际命令，仅做确认）。
+推送后确认仓库首页能看到 README、LICENSE、`docs/preview.webp`，以及 Actions 里的 `test` 工作流（已推送，可跳过实际命令，仅做确认）。
 
 ## 5. 给仓库加 topic
 
