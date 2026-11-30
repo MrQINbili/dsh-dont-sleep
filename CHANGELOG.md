@@ -9,8 +9,8 @@
 - Settings panel includes a live diagnostics check (platform, backend, assertion, state file, route, client) and authenticated error-log export; results are collapsed by default behind a health dot and can be expanded by clicking the heading or description.
 - A feature test holds the wake assertion without requiring a running session and only stops when the user stops it, with a 5-minute reminder, a 2-minute re-reminder after dismissal, and a 12-minute burn-in safety auto-stop with a final notice.
 - Green breathing state now adds a dot halo, track shimmer and knob glow; the toggle slide also carries a short glow sweep.
-- Settings panel follows the DSH base background; test start/stop use blue/red buttons with hover/active feedback, the test clock updates every second, and reminder dialogs animate in and out.
-- SVG-only icon set (bed, chevron, close, play/stop, pulse, download, check); the bed icon now doubles as the status light, the slash and diagnostics section animate open/closed, and the settings panel also animates out.
+- Settings panel follows the DSH raised surface token (`--dsw-alias-bg-layer-1`); test start/stop use blue/red buttons with hover/active feedback, the test clock updates every second, and reminder dialogs animate in and out.
+- SVG-only icon set (bed, chevron, close, play/stop, pulse, download, check); the bed icon doubles as the status light with a soft glow, the off-state label is muted, the slash and diagnostics section animate open/closed, and the settings panel also animates out.
 - Rounded dot, capsule track, circular knob, and 280ms color/slide transitions.
 - Persistent on/off and display-sleep settings in `~/.dsh/plugin-data/dsh-dont-sleep/state.json`.
 - Unit and client tests (39 cases), GitHub Actions for Node 22/24.
