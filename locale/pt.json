@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Não dormir",
+    "description": "Um pequeno interruptor para o DSH que mantém a tela e o computador acordados apenas enquanto uma sessão está em execução. É liberado ao terminar a sessão ou desativar. Nas configurações, você pode permitir que apenas a tela durma. Compatível com macOS, Windows e Linux.",
+    "detail": "docs/DETAIL.md"
+  }
+}

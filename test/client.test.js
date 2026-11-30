@@ -93,7 +93,10 @@ test('the client half registers the dock switch and both locale dictionaries', (
   assert.equal(registrations[0].options.id, 'dont-sleep')
   assert.equal(registrations[0].options.order, 99)
   assert.equal(typeof registrations[0].component, 'function')
-  assert.deepEqual(Object.keys(dictionaries).sort(), ['en', 'zh'])
+  assert.deepEqual(
+    Object.keys(dictionaries).sort(),
+    ['de', 'en', 'es', 'fr', 'ja', 'ko', 'pt', 'ru', 'zh', 'zh-TW'].sort(),
+  )
   assert.equal(dictionaries.zh.button, '防休眠')
   assert.equal(dictionaries.en.button, 'Auto-awake')
   assert.equal(dictionaries.zh['settings.displayLabel'], '屏幕可以休眠')
@@ -148,4 +151,54 @@ test('the dock control renders without a client-side exception', () => {
   plugin.apply(ctx)
   assert.equal(typeof component, 'function')
   assert.doesNotThrow(() => component())
+})
+
+
+test('every locale has the same complete UI key set', () => {
+  const definition = loadFactory()
+  const plugin = definition.factory((name) => {
+    if (name === 'react') return fakeReact()
+    if (name === 'react-dom') return { createPortal: (node) => node }
+    throw new Error(`unexpected require: ${name}`)
+  })
+  const dictionaries = {}
+  const ctx = {
+    effect(callback) {
+      callback()
+    },
+    locale: {
+      register(namespace, locale, dictionary) {
+        dictionaries[locale] = dictionary
+        return () => {}
+      },
+      bind() {
+        return (key) => dictionaries.zh?.[key] ?? key
+      },
+      subscribe() {
+        return () => {}
+      },
+    },
+    slots: {
+      inject(slot, callback) {
+        callback()
+      },
+      register() {
+        return () => {}
+      },
+    },
+  }
+
+  plugin.apply(ctx)
+
+  const baseKeys = Object.keys(dictionaries.zh).sort()
+  for (const [locale, dictionary] of Object.entries(dictionaries)) {
+    assert.deepEqual(Object.keys(dictionary).sort(), baseKeys, `${locale} keys`)
+    for (const [key, value] of Object.entries(dictionary)) {
+      assert.equal(typeof value, 'string', `${locale}.${key} must be a string`)
+      assert.ok(value.length > 0, `${locale}.${key} must not be empty`)
+    }
+    assert.match(dictionary['tip.keeping'], /\{count\}/)
+    assert.match(dictionary['tip.testing'], /\{elapsed\}/)
+    assert.match(dictionary['tip.error'], /\{error\}/)
+  }
 })

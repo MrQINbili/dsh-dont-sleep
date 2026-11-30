@@ -34,6 +34,23 @@
 
 面板、弹窗、状态灯、床 icon 的斜杠、展开/收起和按钮都有过渡动画；按钮有悬停、按压和焦点反馈。
 
+## 界面语言
+
+界面会跟随 DSH 当前语言，支持：
+
+- 简体中文
+- 繁體中文
+- English
+- 日本語
+- 한국어
+- Español
+- Français
+- Deutsch
+- Português
+- Русский
+
+每种语言都覆盖同一套 UI 文案，包括设置、功能测试、提醒弹窗、功能检测和错误日志。DSH 使用未列出的语言时回退到英文；插件自身的诊断和日志内容仍以英文技术信息为主。
+
 ## 设置面板
 
 点击「防休眠」三个字打开。面板背景使用 DSH 当前主题的主表面色（`--dsw-alias-bg-layer-1`），暗色/亮色都跟随主题，不会固定成某一种黑或白。
@@ -161,11 +178,11 @@ plugin_manager action: install_bundle target: /absolute/path/to/dsh-dont-sleep
 
 ```bash
 npm run check   # node --check 全部入口和 Host 模块
-npm test        # node:test，39 个用例
+npm test        # node:test，40 个用例
 npm pack --dry-run
 ```
 
-测试覆盖：macOS/Windows/Linux 电源断言参数、开关与「屏幕可以休眠」状态、状态文件回退、日志缓冲区、诊断检查、功能测试及 12 分钟保护上限、Client 插槽、字典注册和渲染冒烟测试。
+测试覆盖：macOS/Windows/Linux 电源断言参数、开关与「屏幕可以休眠」状态、状态文件回退、日志缓冲区、诊断检查、功能测试及 12 分钟保护上限、Client 插槽、十种界面语言的完整字典和渲染冒烟测试。
 
 GitHub Actions 在 Ubuntu、macOS、Windows 三个系统上，用 Node 22/24 跑同一套检查和打包检查。
 

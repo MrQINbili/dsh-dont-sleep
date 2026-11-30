@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ne pas dormir",
+    "description": "Un petit interrupteur pour DSH qui maintient l’écran et l’ordinateur éveillés uniquement pendant qu’une session s’exécute. Il se libère à la fin de la session ou à la désactivation. Les réglages permettent d’autoriser la veille de l’écran seul. Compatible macOS, Windows et Linux.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Nicht schlafen",
+    "description": "Ein kleiner Schalter für DSH, der Bildschirm und Computer nur während einer laufenden Sitzung wach hält. Er wird beim Sitzungsende oder Ausschalten freigegeben. In den Einstellungen kann der Bildschirm separat schlafen. Unterstützt macOS, Windows und Linux.",
+    "detail": "docs/DETAIL.md"
+  }
+}
