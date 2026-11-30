@@ -171,7 +171,7 @@ GitHub Actions 在 Ubuntu、macOS、Windows 三个系统上，用 Node 22/24 跑
 ### 进入 dshmarket 的完整步骤
 
 1. 仓库保持 **Public**。
-2. 在 About 的 Topics 里加上 `dsh-plugin`（必须）。
+2. 在 About 的 Topics 里加上 `dsh-plugin`（本仓库已加）。
 3. 保持 `dsh.bundle` 和 `conversation.composer.dock` 这些清单存在（本仓库已有）。
 4. 等仓库公开满 **1 天**。本仓库创建于北京时间 2026-11-30 15:55，满足时间是 **2026-12-01 15:55 之后**。
 5. 在 `awesome-dsh-plugin/awesome-dsh-plugin` 新建文件：

@@ -6,7 +6,7 @@
 cd "/Users/mrqin/kaifa/工作进行中自动不休眠开关"
 ```
 
-当前状态：代码已推送到 GitHub 公开仓库 `main`；本地和 GitHub Actions 测试通过（Ubuntu/macOS/Windows × Node 22/24）。还差两步：给仓库加 `dsh-plugin` topic，以及仓库公开满 1 天后提交 awesome-dsh-plugin 目录 PR。
+当前状态：代码已推送到 GitHub 公开仓库 `main`；公开仓库、描述和 topics 已完成；本地和 GitHub Actions 测试通过（Ubuntu/macOS/Windows × Node 22/24）。还差一步：仓库公开满 1 天后提交 awesome-dsh-plugin 目录 PR。
 
 ## 0. 先确认名字和地址
 
@@ -91,7 +91,7 @@ git push -u origin main
 
 ## 5. 给仓库加 topic
 
-在仓库首页点 **About** 旁的齿轮 → **Topics**，添加：
+已完成：仓库当前已有 `dsh-plugin`、`deepseek-harness`、`macos`、`windows`、`linux` 等 topics。如果以后换仓库，重新在首页 **About** 旁的齿轮 → **Topics** 添加：
 
 - `dsh-plugin`（**必需**，目录 CI 会检查）
 - 可选：`deepseek-harness`、`dsh`、`macos`、`caffeinate`、`keep-awake`
