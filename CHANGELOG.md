@@ -14,3 +14,7 @@
 - Rounded dot, capsule track, circular knob, and 280ms color/slide transitions.
 - Persistent on/off and display-sleep settings in `~/.dsh/plugin-data/dsh-dont-sleep/state.json`.
 - Unit and client tests (39 cases), GitHub Actions for Node 22/24.
+
+## License change — 2026-11-30
+
+- New versions are licensed under the custom 免眠 Non-Derivative License 1.0: use and private modification are allowed; publishing modified versions is not. Earlier snapshots published under MIT remain available under MIT.

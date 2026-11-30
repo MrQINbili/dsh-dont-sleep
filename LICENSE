@@ -1,21 +1,73 @@
-MIT License
+# 免眠 (Don't Sleep) Non-Derivative License 1.0
 
-Copyright (c) 2026 MrQINbili
+Copyright (c) 2026 Mr.Qin. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This license applies to the 免眠 (Don't Sleep) plugin, including its source
+code, documentation, icons and other files (the "Software").
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## 1. Grant
+
+Subject to this license, you are granted a non-exclusive, worldwide,
+royalty-free right to:
+
+(a) install, run and use the Software for personal or internal business
+    purposes;
+
+(b) make a reasonable number of backup copies;
+
+(c) modify the Software for your own private use, provided that the modified
+    version is not distributed, published, sublicensed, sold, hosted for third
+    parties, or otherwise made available to anyone else; and
+
+(d) distribute unmodified copies of the Software, provided that every copy
+    includes this license and the copyright notice above.
+
+## 2. Restrictions
+
+You may not:
+
+(a) distribute, publish, sublicense, sell, rent, host for third parties, or
+    otherwise make available any modified version of the Software;
+
+(b) remove, obscure or alter any copyright, license or attribution notice;
+
+(c) represent a modified version as the original Software or as an official
+    release of the Software;
+
+(d) use the name "免眠", "Don't Sleep", the author's name, or any associated
+    logo or trademark to endorse or promote a modified version without prior
+    written permission; or
+
+(e) sell or commercially distribute the Software, modified or unmodified,
+    without prior written permission.
+
+No rights are granted except those expressly stated in this license.
+
+## 3. Source-available, not open source
+
+This is a source-available license, not an OSI-approved open source license.
+It allows private modification but does not allow distribution of modified
+versions.
+
+## 4. Termination
+
+This license terminates automatically if you breach any of its terms. On
+termination you must stop using and distributing the Software and destroy
+copies in your possession or control, except for copies that must be retained
+by law. Sections 2 through 6 survive termination.
+
+## 5. No warranty
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## 6. General
+
+If any provision of this license is held unenforceable, the remaining
+provisions remain in effect. No waiver of any term is a waiver of any other
+term. This license is the entire agreement concerning the Software's
+licensing, unless a separate written agreement says otherwise.

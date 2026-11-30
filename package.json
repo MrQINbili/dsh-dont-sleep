@@ -2,7 +2,7 @@
   "name": "dsh-dont-sleep",
   "version": "1.0.0",
   "description": "Don't Sleep: a macOS/Windows/Linux DeepSeek Harness plugin that keeps the display and computer awake only while a session is running. 会话运行时保持显示器和电脑不休眠。",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "MrQINbili",
   "type": "module",
   "main": "./index.js",
