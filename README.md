@@ -86,6 +86,14 @@ git clone git@github.com:MrQINbili/dsh-dont-sleep.git
 
 打开 **插件 → 插件市场**，搜索「免眠」「防休眠」或 `dsh-dont-sleep`。官方 Discover 也可以添加同一份目录索引。
 
+### 一句话让 AI 安装/启用
+
+把下面这句话发给能操作 DSH 的 AI：
+
+> 请用 DSH 的 plugin_manager 安装并启用免眠（dsh-dont-sleep）DSH 插件，仓库：https://github.com/MrQINbili/dsh-dont-sleep；安装后刷新会话页面。
+
+插件装好后，设置面板底部也有「AI 快捷安装」区，可以直接复制这句话给另一个 AI 会话。
+
 ### 命令行安装（开发者）
 
 在 DSH 会话里调用：
