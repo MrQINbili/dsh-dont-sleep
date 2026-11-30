@@ -174,33 +174,6 @@ window.__ModuleLoader__.load({
   line-height: 1;
   white-space: nowrap;
 }
-.wpa-dot-wrap {
-  position: relative;
-  flex: none;
-  width: 5px;
-  height: 5px;
-}
-.wpa-dot-wrap::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--wpa-green) 55%, transparent) 0%, transparent 70%);
-  opacity: 0;
-  transform: scale(0.7);
-  pointer-events: none;
-  z-index: 0;
-}
-.wpa-dot {
-  position: absolute;
-  inset: 0;
-  border-radius: 50% !important;
-  clip-path: circle(50%);
-  background: var(--wpa-gray);
-  opacity: 0.7;
-  transition: background-color 0.28s ease, opacity 0.28s ease;
-  z-index: 1;
-}
 .wpa-label {
   appearance: none;
   display: inline-flex;
@@ -248,6 +221,10 @@ window.__ModuleLoader__.load({
 }
 .wpa-control[data-visual='error'] .wpa-bed-icon {
   color: var(--dsw-alias-state-error-primary, #d64545);
+}
+.wpa-control[data-keeping='1'] .wpa-bed-icon,
+.wpa-control[data-testing='1'] .wpa-bed-icon {
+  animation: wpa-bed-glow 2.4s ease-in-out infinite;
 }
 .wpa-control[data-enabled='1'] .wpa-bed-slash,
 .wpa-control[data-testing='1'] .wpa-bed-slash {
@@ -321,29 +298,17 @@ window.__ModuleLoader__.load({
   z-index: 1;
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.28s ease;
 }
-.wpa-control[data-enabled='1'] .wpa-dot {
-  background: var(--wpa-accent);
-  opacity: 1;
-}
 .wpa-control[data-enabled='1'] .wpa-track {
   --wpa-track-color: var(--wpa-accent);
 }
 .wpa-control[data-enabled='1'] .wpa-knob {
   transform: translateX(14px);
 }
-.wpa-control[data-keeping='1'] .wpa-dot {
-  background: var(--wpa-green);
-  animation: wpa-breathe 2.4s ease-in-out infinite;
-}
 .wpa-control[data-keeping='1'] .wpa-track {
   --wpa-track-color: var(--wpa-green);
 }
 .wpa-control[data-keeping='1'] .wpa-track::before {
   animation: wpa-track-breathe 2.4s ease-in-out infinite;
-}
-.wpa-control[data-visual='error'] .wpa-dot {
-  background: var(--dsw-alias-state-error-primary, #d64545);
-  animation: none;
 }
 .wpa-control[data-visual='error'] .wpa-track {
   --wpa-track-color: var(--dsw-alias-state-error-primary, #d64545);
@@ -371,16 +336,8 @@ window.__ModuleLoader__.load({
   opacity: 0.55;
   animation: wpa-shimmer 2.4s linear infinite;
 }
-.wpa-control[data-keeping='1'] .wpa-dot-wrap::after {
-  opacity: 0.7;
-  animation: wpa-halo 2.4s ease-in-out infinite;
-}
 .wpa-control[data-testing='1'] .wpa-knob {
   transform: translateX(14px);
-}
-.wpa-control[data-testing='1'] .wpa-dot {
-  background: var(--wpa-green);
-  opacity: 1;
 }
 .wpa-control[data-testing='1'] .wpa-track {
   --wpa-track-color: var(--wpa-green);
@@ -392,9 +349,9 @@ window.__ModuleLoader__.load({
   0%, 100% { opacity: 0.72; }
   50% { opacity: 1; }
 }
-@keyframes wpa-breathe {
-  0%, 100% { opacity: 0.42; }
-  50% { opacity: 1; }
+@keyframes wpa-bed-glow {
+  0%, 100% { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--wpa-green) 28%, transparent)); opacity: 0.88; }
+  50% { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--wpa-green) 72%, transparent)); opacity: 1; }
 }
 .wpa-panel {
   animation: wpa-panel-in 0.15s ease-out;
@@ -922,10 +879,6 @@ window.__ModuleLoader__.load({
   from { background-position: 160% 0; }
   to { background-position: -60% 0; }
 }
-@keyframes wpa-halo {
-  0%, 100% { opacity: 0.25; transform: scale(0.8); }
-  50% { opacity: 0.75; transform: scale(1.5); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .wpa-track::before,
@@ -952,14 +905,10 @@ window.__ModuleLoader__.load({
   .wpa-bed-slash {
     transition: none;
   }
-  .wpa-control[data-keeping='1'] .wpa-dot,
   .wpa-control[data-keeping='1'] .wpa-track::before,
   .wpa-control[data-keeping='1'] .wpa-track::after,
-  .wpa-control[data-keeping='1'] .wpa-dot-wrap::after {
+  .wpa-control[data-keeping='1'] .wpa-bed-icon {
     animation: none;
-  }
-  .wpa-control[data-keeping='1'] .wpa-dot-wrap::after {
-    opacity: 0.4;
   }
 }
 `
@@ -1537,11 +1486,6 @@ window.__ModuleLoader__.load({
               'data-visual': visual,
               'data-warning': warning ? '1' : '0',
             },
-            h(
-              'span',
-              { className: 'wpa-dot-wrap', 'aria-hidden': 'true' },
-              h('span', { className: 'wpa-dot' }),
-            ),
             h(
               'button',
               {
