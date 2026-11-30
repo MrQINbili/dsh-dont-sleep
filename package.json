@@ -1,0 +1,67 @@
+{
+  "name": "dsh-dont-sleep",
+  "version": "1.0.0",
+  "description": "Don't Sleep: a macOS/Windows/Linux DeepSeek Harness plugin that keeps the display and computer awake only while a session is running. 会话运行时保持显示器和电脑不休眠。",
+  "license": "MIT",
+  "author": "MrQINbili",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "PUBLISHING.md",
+    "LICENSE",
+    "market",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "caffeinate",
+    "keep-awake",
+    "no-sleep",
+    "防休眠",
+    "不休眠",
+    "dsh-dont-sleep",
+    "dont-sleep"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --check client.js && node --check lib/auto-awake.js && node --check lib/diagnostics.js && node --check lib/log-buffer.js && node --check lib/power.js && node --check lib/state-store.js",
+    "pack": "npm pack --dry-run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MrQINbili/dsh-dont-sleep.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MrQINbili/dsh-dont-sleep/issues"
+  },
+  "homepage": "https://github.com/MrQINbili/dsh-dont-sleep#readme",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

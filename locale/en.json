@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Don't Sleep",
+    "description": "A compact 防休眠 switch at the far right of the composer statistics bar. When it is on, any running DSH session holds native power assertions that keep the display and computer awake; when no session runs, they are released. Gray when off, blue when idle, and green while a session runs. Click the 防休眠 label to choose whether the display may sleep while the computer stays awake. It never edits your power settings and makes no network requests. Supports macOS, Windows and Linux.",
+    "detail": "docs/DETAIL.md"
+  }
+}
