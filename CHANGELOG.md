@@ -1,5 +1,11 @@
 # Changelog
 
+## License change — 2026-12-17
+
+- New versions are licensed under the Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0; SPDX: `CC-BY-NC-ND-4.0`): sharing unmodified copies for non-commercial purposes with attribution is allowed; commercial use and sharing of modified versions are not permitted without separate permission.
+- `package.json` now declares the SPDX identifier `CC-BY-NC-ND-4.0`, and the README license section, the full `LICENSE` text and the marketplace entry description have been updated.
+- Earlier snapshots remain available under the licenses under which they were published.
+
 ## 1.0.0 — 2026-11-30
 
 - Initial public release.

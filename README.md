@@ -210,8 +210,8 @@ name: MrQINbili/dsh-dont-sleep
 category: ui
 icon: https://raw.githubusercontent.com/MrQINbili/dsh-dont-sleep/main/assets/icon-180.png
 description:
-  en: 'When switched on, keeps the display and computer awake only while a DSH session is running, with a status-colored switch at the far right of the composer statistics bar; click 防休眠 for display-sleep settings, a temporary feature test, collapsible live diagnostics and error-log export, with best-effort macOS, Windows and Linux support.'
-  zh: '开启后只在会话运行时保持显示器和电脑不休眠，开关位于输入框下方统计栏最右侧并用颜色显示状态；点击「防休眠」可设置屏幕是否休眠、运行临时功能测试、展开功能检测和导出错误日志，支持 macOS、Windows 和 Linux。'
+  en: 'Keeps the display and computer awake only while a DSH session is running; provides display-sleep settings, a temporary feature test, diagnostics and error-log export on macOS, Windows and Linux. Licensed under CC BY-NC-ND 4.0 (Attribution-NonCommercial-NoDerivatives).'
+  zh: '开启后只在会话运行时保持显示器和电脑不休眠；提供屏幕休眠设置、临时功能测试、功能检测和错误日志导出，支持 macOS、Windows 和 Linux。采用 CC BY-NC-ND 4.0（署名-非商业性使用-禁止演绎）许可。'
 ```
 
 7. 提交 PR，例如标题 `Add MrQINbili/dsh-dont-sleep`。
@@ -232,14 +232,12 @@ npm 包名和 GitHub 仓库名只能用 ASCII，所以包名采用 `dsh-dont-sle
 
 ## License
 
-本项目从 2026-11-30 起使用 **免眠 Non-Derivative License 1.0**（自定义、非 OSI 开源许可）：
+免眠（Don't Sleep）采用 [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0)](https://creativecommons.org/licenses/by-nc-nd/4.0/) 许可：
 
-- 可以安装、运行，用于个人或内部业务；
-- 可以私下修改，但不能发布、分发或托管修改后的版本；
-- 可以分发未修改的副本，但必须保留版权和许可证；
-- 不能未经许可销售或商业分发；
-- 不提供担保。
+- **署名（BY）**：使用或分享时须保留作者署名及来源链接。
+- **非商业性使用（NC）**：不得将本项目用于商业盈利目的。
+- **禁止演绎（ND）**：不得修改、改编本项目后再进行分享或发布。
 
-完整条款见 [LICENSE](LICENSE)。
+完整条款见仓库内 [LICENSE](LICENSE) 或 [官方许可文本](https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode)。
 
-> 说明：这不是 OSI 开源许可证。本仓库早期以 MIT 发布的快照仍可按当时的 MIT 条款使用；MIT 授权不可撤销，许可证变更只约束之后的版本。
+> 说明：该许可不是 OSI 批准的开源软件许可证。更早以 MIT 发布的快照仍可按 MIT 使用；2026-11-30 至本次变更前以旧版自定义许可发布的快照仍适用其原有条款。许可证变更不撤销此前已经授予的权利。
